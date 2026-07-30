@@ -1,11 +1,9 @@
 .overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(4px);
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -14,108 +12,86 @@
 }
 
 .modal {
-  background-color: var(--bg-card);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
   padding: 2.5rem;
-  max-width: 500px;
+  max-width: 480px;
   width: 90%;
   position: relative;
-  box-shadow: var(--shadow-lg), var(--glow-medium);
-  animation: slideUp 0.3s ease-out;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.25s ease-out;
 }
 
-/* Wider modal variant used for lightboxes */
+/* Teal top accent line */
+.modal::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+/* ─── Wide variant (lightbox) ────────────────────────────────── */
 .modalWide {
   max-width: 1000px;
-  margin-top: 3rem; /* more top spacing */
+  margin-top: 3rem;
   width: min(95%, 1100px);
-  padding: 3rem 1.5rem 1.5rem; /* increased top padding for breathing room */
-  border-radius: calc(var(--radius-lg) + 6px);
+  padding: 3rem 1.5rem 1.5rem;
+  border-radius: var(--radius-lg);
 }
 
 @media (max-width: 900px) {
   .modalWide { width: 95%; padding: 1.5rem 1rem; }
 }
 
+/* ─── Close button ──────────────────────────────────────────────── */
 .closeButton {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: transparent;
-  border: none;
+  top: 1rem; right: 1rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   color: var(--text-muted);
-  font-size: 2rem;
+  font-size: 1.2rem;
   cursor: pointer;
-  transition: color var(--transition-fast);
-  line-height: 1;
-  padding: 0;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  transition: all var(--transition-fast);
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
 }
 
 .closeButton:hover {
+  background: var(--accent-bg);
+  border-color: var(--border-accent);
   color: var(--accent);
 }
 
-.content {
-  text-align: center;
-}
+.content { text-align: center; }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 @keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 768px) {
-  .modal {
-    padding: 2rem;
-    max-width: 90%;
-  }
+  .modal { padding: 2rem; max-width: 90%; }
 }
-/* Small phone screens: make the wide modal effectively full-screen and give the overlay top padding */
+
 @media (max-width: 600px) {
-  .overlay {
-    align-items: flex-start;
-    padding-top: 1.5rem;
-  }
+  .overlay { align-items: flex-start; padding-top: 1.5rem; }
 
   .modalWide {
-    margin-top: 2rem;
-    width: 92%;
-    height: 80vh;
-    max-width: none;
-    border-radius: 0;
-    padding: 0.75rem 0 0; /* small top padding so content isn't flush to edge */
+    margin-top: 2rem; width: 92%; height: 80vh;
+    max-width: none; border-radius: var(--radius-lg);
+    padding: 0.75rem 0 0;
   }
 
-  .closeButton {
-    top: 0.1rem;
-    right: 0.9rem;
-    width: 36px;
-    height: 36px;
-  }
-
-  .content {
-    padding: 0 0.105rem 10rem;
-    margin-top: 0.9rem;
-  }
+  .closeButton { top: 0.2rem; right: 0.75rem; }
+  .content { padding: 0 0.1rem 10rem; margin-top: 0.9rem; }
 }

@@ -10,7 +10,7 @@ const Experience = () => {
       description: '1st year student, transferred to Cebu Institute of Technology - University.',
       type: 'education'
     },
-{
+    {
       id: 2,
       title: 'Bachelor of Science in Information Technology',
       organization: 'Cebu Institute of Technology - University',
@@ -71,7 +71,10 @@ const Experience = () => {
   return (
     <section id="experience" className={styles.experience}>
       <div className="container">
-        <h2 className={styles.heading}>Experience & Education</h2>
+        <div className={styles.headerCenter}>
+          <span className={styles.eyebrow}>Background</span>
+          <h2 className={styles.heading}>Experience & Education</h2>
+        </div>
 
         <div className={styles.timeline}>
           {experiences.map((item) => (
@@ -80,7 +83,12 @@ const Experience = () => {
               <div className={styles.timelineContent}>
                 <div className={styles.timelineHeader}>
                   <h3 className={styles.title}>{item.title}</h3>
-                  <span className={styles.date}>{item.date}</span>
+                  <div className={styles.dateTypeBadges}>
+                    <span className={`${styles.typeBadge} ${item.type === 'education' ? styles.typeBadgeEducation : styles.typeBadgeVolunteer}`}>
+                      {item.type}
+                    </span>
+                    <span className={styles.date}>{item.date}</span>
+                  </div>
                 </div>
                 <h4 className={styles.organization}>{item.organization}</h4>
                 <p className={styles.description}>{item.description}</p>

@@ -1,8 +1,7 @@
 .footer {
-  background-color: var(--bg-secondary);
-  padding: 2rem 0;
-  margin-top: 4rem;
-  border-top: 1px solid var(--border);
+  background: #1A1A1A;
+  padding: 2.5rem 0;
+  position: relative;
 }
 
 .footerContainer {
@@ -14,29 +13,37 @@
 }
 
 .copyright {
-  color: var(--text-muted);
-  font-size: 0.95rem;
+  font-family: var(--font-mono);
+  color: rgba(255,255,255,0.4);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
 }
 
-.socialLinks {
-  display: flex;
-  gap: 1.5rem;
-}
+.socialLinks { display: flex; gap: 1.5rem; }
 
 .socialLink {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
   font-weight: 500;
+  font-family: var(--font-mono);
+  position: relative;
   transition: color var(--transition-fast);
 }
 
-.socialLink:hover {
-  color: var(--accent);
+.socialLink::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 1px;
+  background: var(--accent-light);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-normal);
 }
 
+.socialLink:hover { color: rgba(255,255,255,0.9); }
+.socialLink:hover::after { transform: scaleX(1); }
+
 @media (max-width: 768px) {
-  .footerContainer {
-    flex-direction: column;
-    text-align: center;
-  }
+  .footerContainer { flex-direction: column; text-align: center; }
 }

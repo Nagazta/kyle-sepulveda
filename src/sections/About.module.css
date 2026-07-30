@@ -1,13 +1,24 @@
 .about {
   padding: var(--section-padding) 0;
+  background: var(--bg-secondary);
 }
 
-.heading {
-  text-align: center;
-  margin-bottom: 4rem;
-  color: var(--text-primary);
+/* ─── Header ────────────────────────────────────────────────────── */
+.headerCenter { text-align: center; margin-bottom: 4rem; }
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
 }
 
+.heading { color: var(--text-primary); margin: 0; }
+
+/* ─── Content ───────────────────────────────────────────────────── */
 .content {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -18,71 +29,59 @@
 .text {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .text p {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1.8;
   color: var(--text-secondary);
 }
 
-.highlights {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
+/* ─── Highlight cards ───────────────────────────────────────────── */
+.highlights { display: flex; flex-direction: column; gap: 1rem; }
 
 .highlightCard {
-  background-color: var(--bg-card);
-  padding: 1.5rem;
-  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
   transition: all var(--transition-normal);
 }
 
+.highlightCard::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 2px 2px 0;
+}
+
 .highlightCard:hover {
-  transform: translateX(8px);
-  border-color: var(--accent);
+  transform: translateX(4px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .highlightCard h3 {
   color: var(--accent);
-  font-size: 1.25rem;
-  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
 }
 
 .highlightCard p {
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.92rem;
+  line-height: 1.65;
 }
 
 @media (max-width: 968px) {
-  .content {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-
-  .text {
-    grid-row: 1;
-  }
-
-  .highlights {
-    grid-row: 2;
-  }
+  .content { grid-template-columns: 1fr; gap: 2.5rem; }
 }
-
 @media (max-width: 768px) {
-  .heading {
-    margin-bottom: 3rem;
-  }
-
-  .content {
-    gap: 2rem;
-  }
-
-  .highlightCard:hover {
-    transform: translateY(-4px);
-  }
+  .heading { margin-bottom: 2.5rem; }
 }

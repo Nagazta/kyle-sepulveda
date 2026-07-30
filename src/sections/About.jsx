@@ -4,7 +4,10 @@ const About = () => {
   return (
     <section id="about" className={styles.about}>
       <div className="container">
-        <h2 className={styles.heading}>About Me</h2>
+        <div className={styles.headerCenter}>
+          <span className={styles.eyebrow}>About Me</span>
+          <h2 className={styles.heading}>The Story So Far</h2>
+        </div>
 
         <div className={styles.content}>
           <div className={styles.text}>
@@ -25,7 +28,7 @@ const About = () => {
               <p>Building robust APIs and server-side systems with modern frameworks</p>
             </div>
             <div className={styles.highlightCard}>
-              <h3>Learning</h3>
+              <h3>Always Learning</h3>
               <p>Exploring AI, Web3, and blockchain while sharpening core development skills</p>
             </div>
             <div className={styles.highlightCard}>

@@ -1,22 +1,23 @@
+/* ─── Project Card ───────────────────────────────────────────────── */
 .card {
-  background-color: var(--bg-card);
+  background: var(--bg-card);
   border-radius: var(--radius-lg);
-  padding: 2rem;
+  padding: 1.75rem;
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
   transition: all var(--transition-normal);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.1rem;
   height: 100%;
 }
 
 .card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-md), 0 0 30px rgba(59, 130, 246, 0.15);
-  background-color: var(--bg-card-hover);
-  border-color: var(--accent);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
 }
 
+/* ─── Header ────────────────────────────────────────────────────── */
 .header {
   display: flex;
   justify-content: space-between;
@@ -27,128 +28,107 @@
 
 .title {
   color: var(--text-primary);
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.2rem;
+  font-weight: 700;
   flex: 1;
   line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
 .roleBadge {
-  background-color: rgba(59, 130, 246, 0.15);
-  color: var(--accent);
-  padding: 0.4rem 0.9rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.75rem;
+  background: var(--accent);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-size: 0.68rem;
   font-weight: 600;
-  border: 1px solid var(--accent);
+  font-family: var(--font-mono);
   white-space: nowrap;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.06em;
 }
 
+/* ─── Description ───────────────────────────────────────────────── */
 .description {
   color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 0.95rem;
+  line-height: 1.7;
   flex-grow: 1;
 }
 
+/* ─── Links ─────────────────────────────────────────────────────── */
 .links {
   display: flex;
-  gap: 1rem;
-  margin-top: 0.5rem;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
 }
 
 .link {
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-sm);
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-full);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   transition: all var(--transition-fast);
   text-align: center;
   flex: 1;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   color: var(--text-secondary);
+  font-family: var(--font-mono);
 }
 
 .link:hover {
   border-color: var(--accent);
   color: var(--accent);
+  background: var(--accent-bg);
 }
 
 .linkPrimary {
-  background-color: var(--accent);
+  background: var(--accent);
   color: white;
   border-color: var(--accent);
 }
 
 .linkPrimary:hover {
-  background-color: var(--accent-hover);
+  background: var(--accent-hover);
   color: white;
-  box-shadow: var(--glow-medium);
+  border-color: var(--accent-hover);
+  box-shadow: 0 4px 12px rgba(45, 140, 126, 0.25);
 }
 
-.linkDisabled {
-  cursor: pointer;
-  opacity: 0.9;
-}
+.linkDisabled { cursor: pointer; opacity: 0.85; }
 
-.linkDisabled:hover {
-  opacity: 1;
-}
-
+/* ─── Tech footer ───────────────────────────────────────────────── */
 .techFooter {
   margin-top: auto;
   padding-top: 1rem;
-  border-top: 1px solid rgba(51, 65, 85, 0.5);
-  font-size: 0.85rem;
-  line-height: 1.6;
+  border-top: 1px solid var(--border-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.7;
   color: var(--text-muted);
-  opacity: 0.75;
 }
 
-.techCategory {
-  display: inline;
-}
+.techCategory { display: inline; }
+.techLabel { color: var(--accent); opacity: 0.8; font-weight: 500; }
+.techSeparator { color: var(--border); margin: 0 0.3rem; }
 
-.techLabel {
-  color: var(--text-muted);
-  font-weight: 500;
-  opacity: 0.8;
-}
-
-.techSeparator {
-  color: var(--border);
-  margin: 0 0.25rem;
-}
-
-.modalContent {
-  padding: 1rem;
-}
+/* ─── Modal ─────────────────────────────────────────────────────── */
+.modalContent { padding: 1rem; }
 
 .modalTitle {
   color: var(--accent);
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .modalText {
   color: var(--text-secondary);
-  font-size: 1.1rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 @media (max-width: 768px) {
-  .card {
-    padding: 1.5rem;
-  }
-
-  .title {
-    font-size: 1.35rem;
-  }
-
-  .techFooter {
-    font-size: 0.8rem;
-  }
+  .card { padding: 1.4rem; }
+  .title { font-size: 1.1rem; }
 }
