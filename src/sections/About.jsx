@@ -17,15 +17,14 @@ const About = () => {
               I enjoy experimenting with ideas, learning by doing, and solving practical problems.
             </p>
             <p>
-              Right now I'm focusing more on backend development—while keeping a solid frontend
-              foundation—and I'm eager to explore emerging areas like AI and blockchain in Web3.
+              I'm currently a QA intern at Oltek, gaining practical experience in software quality assurance. Outside my internship, I build software projects and explore backend development, AI, and other technologies. My programming background helps me understand applications from both a developer's and a tester's perspective.
             </p>
           </div>
 
           <div className={styles.highlights}>
             <div className={styles.highlightCard}>
-              <h3>Backend Focus</h3>
-              <p>Building robust APIs and server-side systems with modern frameworks</p>
+              <h3>Quality & Development</h3>
+              <p>Testing software while building APIs and backend systems through personal and academic projects</p>
             </div>
             <div className={styles.highlightCard}>
               <h3>Always Learning</h3>

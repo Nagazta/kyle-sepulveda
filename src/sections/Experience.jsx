@@ -2,8 +2,6 @@ import { experiences } from '../data/experience';
 import styles from './Experience.module.css';
 
 const Experience = () => {
-
-
   return (
     <section id="experience" className={styles.experience}>
       <div className="container">

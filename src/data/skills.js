@@ -19,6 +19,17 @@ export const skills = {
     'Supabase',
     'PostgreSQL'
   ],
+  qa: [
+    'Software Testing',
+    'Regression Testing',
+    'Test Automation',
+    'Playwright',
+    'TypeScript',
+    'API Testing',
+    'End-to-End Testing',
+    'Bug Reporting',
+    'Test Data Management'
+  ],
   tools: [
     'Git & GitHub',
     'VS Code',

@@ -16,11 +16,18 @@ export function getBotResponse(input) {
       'Stack: ' + Object.values(project.tech).join('; '),
       'GitHub: ' + project.github, project.demo ? 'Demo: ' + project.demo : 'No public demo is listed.'].join('\n');
   }
-  if (matches('resume', 'cv', 'salary', 'graduation date', 'certification', 'certifications', 'internship')) {
+  if (matches('resume', 'cv', 'salary', 'graduation date', 'certification', 'certifications')) {
     return 'That information is not confirmed in the portfolio. Please contact Kyle at ' + profile.email + '.';
   }
   if (matches('contact', 'email', 'hire', 'reach', 'linkedin', 'get in touch')) {
     return 'You can reach Kyle at:\nEmail: ' + profile.email + '\nGitHub: ' + profile.github + '\nLinkedIn: ' + profile.linkedin;
+  }
+  if (matches('qa skills', 'testing skills', 'test automation', 'playwright', 'regression testing', 'api testing')) {
+    return 'Kyle’s QA and testing toolkit includes: ' + skills.qa.join(', ') + '. These are skills listed in the portfolio, not claims of specific duties at Oltek.';
+  }
+  if (matches('internship', 'intern', 'oltek', 'qa', 'tester', 'testing', 'experience', 'work experience', 'role', 'job', 'employment', 'where does kyle work', 'where do you work', 'developer')) {
+    const job = profile.employment;
+    return 'Kyle is a ' + job.title + ' at ' + job.organization + ' (' + job.date + '). He builds software through personal and academic projects; featured project roles include ' + [...new Set(projects.map(item => item.role))].join(', ') + '. These project roles are not professional software developer employment.';
   }
   if (matches('tech', 'stack', 'skills', 'technologies', 'languages', 'tools', 'frameworks', 'programming', 'backend', 'frontend')) {
     return 'Kyle lists these technologies:\n' + Object.entries(skills).map(([name, items]) => name + ': ' + items.join(', ')).join('\n');
@@ -31,14 +38,11 @@ export function getBotResponse(input) {
   if (matches('education', 'school', 'university', 'study', 'degree', 'college', 'cit')) {
     return experiences.filter(item => item.type === 'education').map(item => item.organization + ' — ' + item.title + ' (' + item.date + ')').join('\n');
   }
-  if (matches('experience', 'work experience', 'role', 'job', 'developer')) {
-    return 'Kyle describes himself as a ' + profile.role + '. Featured project roles include ' + [...new Set(projects.map(item => item.role))].join(', ') + '. Explore the Experience section for education and community roles.';
-  }
   if (matches('projects', 'project', 'work', 'portfolio', 'built', 'github', 'repositories', 'repos', 'timeline', 'demo')) {
     return 'Featured projects: ' + projects.map(item => item.title).join(', ') + '. Ask about any project by name or explore ' + profile.github + '.';
   }
   if (matches('ai', 'artificial intelligence', 'blockchain', 'web3')) return 'Kyle is exploring AI and blockchain technology alongside backend development.';
-  if (matches('about', 'background', 'who are you', 'who is kyle', 'introduce', 'story')) return 'Kyle Sepulveda is a backend-focused developer studying Information Technology at CIT University. His interest in programming started with gaming and grew through hands-on projects.';
+  if (matches('about', 'background', 'who are you', 'who is kyle', 'introduce', 'story')) return 'Kyle Sepulveda is a QA intern at Oltek studying Information Technology at CIT University. He is interested in backend development and builds personal and academic software projects.';
   if (matches('thanks', 'thank you')) return "You're welcome! Happy to help.";
   if (matches('bye', 'goodbye', 'see you')) return 'Goodbye! Feel free to explore the portfolio.';
   if (matches('hi', 'hello', 'hey', 'greetings')) return "Hello! Ask me about Kyle's skills, projects, education or contact information.";

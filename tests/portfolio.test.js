@@ -6,7 +6,7 @@ import { fetchPublicTimeline, publicRepository, readCache, writeCache, cacheKey,
 test('chat recognizes multi-word questions, not substring collisions', () => {
   assert.match(getBotResponse('Which skills does Kyle have?'), /Python/);
   assert.match(getBotResponse('Can I hire Kyle?'), /kyle.sepulveda27@gmail.com/);
-  assert.match(getBotResponse('What about his work experience?'), /Featured project roles/);
+  assert.match(getBotResponse('What about his work experience?'), /QA Intern at Oltek/);
   assert.match(getBotResponse('What about RoadWatch?'), /Spring Boot/);
   assert.match(getBotResponse('Where is his CV?'), /not confirmed/);
   assert.match(getBotResponse('shipping'), /don't have confirmed/);
@@ -50,4 +50,13 @@ test('public timeline calls only public endpoints without credentials', async ()
 });
 test('rate limits are handled without pretending data is available', async () => {
   await assert.rejects(fetchPublicTimeline('Nagazta',{fetcher:async()=>({ok:false,status:403})}),/rate limit/);
+});
+
+test('chat distinguishes QA internship from personal development projects', () => {
+  assert.match(getBotResponse('Where does Kyle work?'), /QA Intern at Oltek/);
+  assert.match(getBotResponse('Tell me about the internship'), /June 15, 2026/);
+  assert.match(getBotResponse('QA skills'), /Playwright/);
+  assert.match(getBotResponse('Is Kyle a developer?'), /not professional software developer employment/);
+  assert.match(getBotResponse('About Kyle'), /QA intern at Oltek/);
+  assert.match(getBotResponse('What is his internship salary?'), /not confirmed/);
 });

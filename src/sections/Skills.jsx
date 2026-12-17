@@ -30,9 +30,9 @@ const Skills = () => {
           </div>
 
           <div className={styles.category}>
-            <h3 className={styles.categoryTitle}>// tools & others</h3>
+            <h3 className={styles.categoryTitle}>// qa & tools</h3>
             <div className={styles.skillList}>
-              {skills.tools.map((skill) => (
+              {[...skills.qa, ...skills.tools].map((skill) => (
                 <span key={skill} className={styles.skillBadge}>{skill}</span>
               ))}
             </div>
