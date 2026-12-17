@@ -53,9 +53,10 @@ const ClientCard = ({ client }) => {
     <div
       className={styles.card}
       onClick={() => openLightbox(slideshowIndex)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => { if (e.key === 'Enter') openLightbox(slideshowIndex); }}
+      role={images.length ? "button" : undefined}
+      tabIndex={images.length ? 0 : undefined}
+      aria-label={images.length ? `View ${client.name} gallery` : undefined}
+      onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLightbox(slideshowIndex); } }}
     >
       <div className={styles.header}>
         <h3 className={styles.name}>{client.name}</h3>
@@ -79,6 +80,9 @@ const ClientCard = ({ client }) => {
                 <img
                   key={idx}
                   src={src}
+                  loading="lazy"
+                  decoding="async"
+                  aria-hidden={idx !== slideshowIndex}
                   alt={`${client.name} project ${idx + 1}`}
                   className={`${styles.slideImage} ${idx === slideshowIndex ? styles.active : ''}`}
                 />
@@ -111,7 +115,7 @@ const ClientCard = ({ client }) => {
       </div>
     </div>
 
-    <Modal isOpen={isLightboxOpen} onClose={closeLightbox} className={modalStyles.modalWide}>
+    <Modal isOpen={isLightboxOpen} onClose={closeLightbox} className={modalStyles.modalWide} label={`${client.name} image gallery`}>
       <div className={styles.lightbox}>
         <div className={styles.lbImageWrap}>
           <img src={images[currentIndex]} alt={`${client.name} ${currentIndex + 1}`} className={styles.lbImage} />
@@ -125,7 +129,7 @@ const ClientCard = ({ client }) => {
 
         <div className={styles.lbThumbs}>
           {images.map((src, i) => (
-            <button key={i} className={`${styles.lbThumb} ${i === currentIndex ? styles.lbThumbActive : ''}`} onClick={() => setCurrentIndex(i)}>
+            <button key={i} className={`${styles.lbThumb} ${i === currentIndex ? styles.lbThumbActive : ''}`} aria-label={`Show image ${i + 1}`} aria-pressed={i === currentIndex} onClick={() => setCurrentIndex(i)}>
               <img src={src} alt={`thumb ${i + 1}`} />
             </button>
           ))}

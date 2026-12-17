@@ -1,12 +1,13 @@
+import { profile } from '../data/profile';
 import styles from './Footer.module.css';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { name: 'GitHub', url: 'https://github.com/Nagazta' },
-    { name: 'LinkedIn', url: 'https://linkedin.com/in/kyle-sepulveda' },
-    { name: 'Email', url: 'mailto:kyle.sepulveda27@gmail.com' }
+    { name: 'GitHub', url: profile.github },
+    { name: 'LinkedIn', url: profile.linkedin },
+    { name: 'Email', url: `mailto:${profile.email}` }
   ];
 
   return (
