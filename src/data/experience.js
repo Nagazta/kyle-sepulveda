@@ -1,4 +1,7 @@
+import { profile } from './profile.js';
+
 export const experiences = [
+    { id: 9, ...profile.employment },
     {
       id: 1,
       title: 'Bachelor of Science in Information Technology',

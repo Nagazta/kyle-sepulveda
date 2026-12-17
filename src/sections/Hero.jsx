@@ -51,11 +51,11 @@ const Hero = () => {
             </h1>
           </div>
 
-          <h2 className={styles.role}>Backend-Focused Developer</h2>
+          <h2 className={styles.role}>{profile.role}</h2>
 
           <p className={styles.tagline}>
-            I design beautifully simple backends, and I love what I do. From
-            games to code—crafting systems that power ideas.
+            I’m a QA intern at Oltek with a background in software development.
+            I test software and build personal projects, with a focus on backend systems.
           </p>
 
           <a href={`mailto:${profile.email}`} className={styles.emailLink}>
