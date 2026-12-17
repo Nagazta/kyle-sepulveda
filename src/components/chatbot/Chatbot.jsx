@@ -17,77 +17,50 @@ const Chatbot = () => {
     }
   ]);
   const [inputValue, setInputValue] = useState('');
-  const messagesEndRef = useRef(null);
-
-  // Auto-scroll to bottom when new messages arrive
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const messagesRef = useRef(null);
+  const inputRef = useRef(null);
+  const toggleRef = useRef(null);
+  const nextId = useRef(2);
+  const timers = useRef(new Set());
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
+    const pending = timers.current;
+    return () => pending.forEach(clearTimeout);
+  }, []);
 
-  // Handle send message
-  const handleSendMessage = (e) => {
-    e.preventDefault();
+  useEffect(() => {
+    const log = messagesRef.current;
+    if (isOpen && log) log.scrollTop = log.scrollHeight;
+  }, [messages, isOpen]);
 
-    if (!inputValue.trim()) return;
+  useEffect(() => {
+    if (isOpen) inputRef.current?.focus({ preventScroll: true });
+  }, [isOpen]);
 
-    // Add user message
-    const userMessage = {
-      id: Date.now(),
-      text: inputValue.trim(),
-      sender: 'user',
-      timestamp: new Date()
-    };
-
-    setMessages(prev => [...prev, userMessage]);
-    setInputValue('');
-
-    // Get bot response after short delay (feels more natural)
-    setTimeout(() => {
-      const botReply = getBotResponse(inputValue);
-      const botMessage = {
-        id: Date.now() + 1,
-        text: botReply,
-        sender: 'bot',
-        timestamp: new Date()
-      };
-      setMessages(prev => [...prev, botMessage]);
+  const send = (query) => {
+    const text = query.trim();
+    if (!text) return;
+    const id = nextId.current++;
+    const replyId = nextId.current++;
+    setMessages(prev => [...prev, { id, text, sender: 'user' }]);
+    const timer = setTimeout(() => {
+      timers.current.delete(timer);
+      setMessages(prev => [...prev, { id: replyId, text: getBotResponse(text), sender: 'bot' }]);
     }, 500);
+    timers.current.add(timer);
   };
 
-  // Quick action buttons
+  const handleSendMessage = (event) => {
+    event.preventDefault();
+    send(inputValue);
+    setInputValue('');
+  };
+
   const quickActions = [
     { label: 'About Kyle', query: 'Tell me about Kyle' },
     { label: 'Tech Stack', query: 'What tech stack does Kyle use?' },
     { label: 'Contact', query: 'How can I contact Kyle?' }
   ];
-
-  const handleQuickAction = (query) => {
-    // Add user message
-    const userMessage = {
-      id: Date.now(),
-      text: query,
-      sender: 'user',
-      timestamp: new Date()
-    };
-
-    setMessages(prev => [...prev, userMessage]);
-
-    // Get bot response after short delay
-    setTimeout(() => {
-      const botReply = getBotResponse(query);
-      const botMessage = {
-        id: Date.now() + 1,
-        text: botReply,
-        sender: 'bot',
-        timestamp: new Date()
-      };
-      setMessages(prev => [...prev, botMessage]);
-    }, 500);
-  };
 
   return (
     <>
@@ -95,7 +68,10 @@ const Chatbot = () => {
       <button
         className={`${styles.chatButton} ${isOpen ? styles.open : ''}`}
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Toggle chat"
+        ref={toggleRef}
+        aria-label={isOpen ? "Close chat" : "Open chat"}
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? "portfolio-chat" : undefined}
       >
         {isOpen ? (
           // Close icon
@@ -113,20 +89,20 @@ const Chatbot = () => {
 
       {/* Chat window */}
       {isOpen && (
-        <div className={styles.chatWindow}>
+        <div id="portfolio-chat" role="region" aria-label="Kyle’s assistant" className={styles.chatWindow} onKeyDown={event => { if (event.key === "Escape") { setIsOpen(false); toggleRef.current?.focus(); } }}>
           {/* Header */}
           <div className={styles.chatHeader}>
             <div className={styles.headerInfo}>
               <div className={styles.avatar}>K</div>
               <div>
                 <h3 className={styles.headerTitle}>Kyle's Assistant</h3>
-                <p className={styles.headerSubtitle}>Ask me anything!</p>
+                <p className={styles.headerSubtitle}>Ask about the portfolio!</p>
               </div>
             </div>
           </div>
 
           {/* Messages */}
-          <div className={styles.chatMessages}>
+          <div ref={messagesRef} role="log" aria-live="polite" aria-label="Chat messages" className={styles.chatMessages}>
             {messages.map((message) => (
               <div
                 key={message.id}
@@ -137,7 +113,6 @@ const Chatbot = () => {
                 </div>
               </div>
             ))}
-            <div ref={messagesEndRef} />
           </div>
 
           {/* Quick actions */}
@@ -147,7 +122,7 @@ const Chatbot = () => {
                 <button
                   key={action.label}
                   className={styles.quickButton}
-                  onClick={() => handleQuickAction(action.query)}
+                  onClick={() => send(action.query)}
                 >
                   {action.label}
                 </button>
@@ -159,6 +134,9 @@ const Chatbot = () => {
           <form className={styles.chatInput} onSubmit={handleSendMessage}>
             <input
               type="text"
+              ref={inputRef}
+              aria-label="Your question"
+              maxLength={500}
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Ask me something..."

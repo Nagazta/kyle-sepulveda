@@ -303,3 +303,7 @@
     text-align: center;
   }
 }
+
+/* Keep the existing panel inside short/mobile viewports. */
+.chatWindow { max-height: calc(100dvh - 7rem); }
+.input { min-width: 0; }

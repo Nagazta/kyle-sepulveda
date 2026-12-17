@@ -1,3 +1,4 @@
+import { profile } from '../data/profile';
 import styles from './Contact.module.css';
 
 const EmailIcon = () => (
@@ -23,20 +24,20 @@ const Contact = () => {
   const contactInfo = [
     {
       label: 'Email',
-      value: 'kyle.sepulveda27@gmail.com',
-      link: 'mailto:kyle.sepulveda27@gmail.com',
+      value: profile.email,
+      link: `mailto:${profile.email}`,
       icon: <EmailIcon />,
     },
     {
       label: 'GitHub',
       value: 'github.com/Nagazta',
-      link: 'https://github.com/Nagazta',
+      link: profile.github,
       icon: <GitHubIcon />,
     },
     {
       label: 'LinkedIn',
       value: 'Kyle Sepulveda',
-      link: 'https://linkedin.com/in/kyle-sepulveda',
+      link: profile.linkedin,
       icon: <LinkedInIcon />,
     },
   ];
@@ -72,7 +73,7 @@ const Contact = () => {
 
         <div className={styles.cta}>
           <a
-            href="mailto:kyle.sepulveda27@gmail.com"
+            href={`mailto:${profile.email}`}
             className={styles.ctaButton}
           >
             Send Me an Email

@@ -9,10 +9,10 @@ import styles from './ProjectsTimeline.module.css';
  */
 const ProjectsTimeline = () => {
   const { timelineData, loading, error } = useGithubTimeline('Nagazta');
-  const currentYear = new Date().getFullYear();
+  const currentYear = new Date().getUTCFullYear();
   const [currentPage, setCurrentPage] = useState(1);
   const [statusFilter, setStatusFilter] = useState('all');
-  const [selectedYear, setSelectedYear] = useState(currentYear);
+  const [yearChoice, setSelectedYear] = useState(null);
   const projectsPerPage = 3;
 
   // Generate months array for timeline
@@ -25,8 +25,8 @@ const ProjectsTimeline = () => {
   const availableYears = useMemo(() => {
     const years = new Set();
     timelineData.forEach(project => {
-      const createdYear = project.createdAt.getFullYear();
-      const updatedYear = project.updatedAt.getFullYear();
+      const createdYear = project.createdAt.getUTCFullYear();
+      const updatedYear = project.updatedAt.getUTCFullYear();
 
       // Add all years between created and updated
       for (let year = createdYear; year <= updatedYear; year++) {
@@ -36,12 +36,15 @@ const ProjectsTimeline = () => {
     return Array.from(years).sort((a, b) => b - a); // Newest first
   }, [timelineData]);
 
+  const selectedYear = availableYears.includes(yearChoice) ? yearChoice : (availableYears[0] ?? currentYear);
+  const yearProjects = timelineData.filter(project => selectedYear >= project.createdAt.getUTCFullYear() && selectedYear <= project.updatedAt.getUTCFullYear());
+
   // Filter and sort projects by status and year, then by total commits (descending)
   const { paginatedProjects, totalPages, filteredCount } = useMemo(() => {
     // Filter by year - include projects active during selected year
     const yearFiltered = timelineData.filter(project => {
-      const createdYear = project.createdAt.getFullYear();
-      const updatedYear = project.updatedAt.getFullYear();
+      const createdYear = project.createdAt.getUTCFullYear();
+      const updatedYear = project.updatedAt.getUTCFullYear();
       return selectedYear >= createdYear && selectedYear <= updatedYear;
     });
 
@@ -81,10 +84,10 @@ const ProjectsTimeline = () => {
    * Calculate which months a project spans across for the selected year
    */
   const getProjectMonthSpan = (project) => {
-    const startMonth = project.createdAt.getMonth();
-    const endMonth = project.updatedAt.getMonth();
-    const startYear = project.createdAt.getFullYear();
-    const endYear = project.updatedAt.getFullYear();
+    const startMonth = project.createdAt.getUTCMonth();
+    const endMonth = project.updatedAt.getUTCMonth();
+    const startYear = project.createdAt.getUTCFullYear();
+    const endYear = project.updatedAt.getUTCFullYear();
 
     // For multi-year projects in selected year, show full range
     if (startYear < selectedYear && endYear > selectedYear) {
@@ -135,7 +138,7 @@ const ProjectsTimeline = () => {
       <section id="timeline" className={styles.timeline}>
         <div className={styles.container}>
           <h2 className={styles.title}>Project Timeline</h2>
-          <div className={styles.loading}>
+          <div role="status" className={styles.loading}>
             <div className={styles.spinner}></div>
             <p>Loading GitHub projects...</p>
           </div>
@@ -149,10 +152,10 @@ const ProjectsTimeline = () => {
       <section id="timeline" className={styles.timeline}>
         <div className={styles.container}>
           <h2 className={styles.title}>Project Timeline</h2>
-          <div className={styles.error}>
+          <div role="status" className={styles.error}>
             <p>⚠️ Unable to load timeline data</p>
             <p className={styles.errorDetail}>{error}</p>
-            <p className={styles.errorHint}>Check your GitHub token configuration</p>
+            <p className={styles.errorHint}>Only public projects are displayed. Please try again later.</p>
           </div>
         </div>
       </section>
@@ -166,7 +169,7 @@ const ProjectsTimeline = () => {
           <div>
             <h2 className={styles.title}>Project Timeline</h2>
             <p className={styles.subtitle}>
-              Interactive timeline showing project activity and development progress
+              Public GitHub projects and recent sampled commit activity
             </p>
           </div>
 
@@ -196,36 +199,40 @@ const ProjectsTimeline = () => {
           <div className={styles.filterButtons}>
             <button
               onClick={() => handleFilterChange('all')}
+              aria-pressed={statusFilter === 'all'}
               className={`${styles.filterBtn} ${statusFilter === 'all' ? styles.active : ''}`}
             >
               All
-              <span className={styles.filterCount}>{timelineData.length}</span>
+              <span className={styles.filterCount}>{yearProjects.length}</span>
             </button>
             <button
               onClick={() => handleFilterChange('live')}
+              aria-pressed={statusFilter === 'live'}
               className={`${styles.filterBtn} ${styles.filterLive} ${statusFilter === 'live' ? styles.active : ''}`}
             >
               Live
               <span className={styles.filterCount}>
-                {timelineData.filter(p => p.status === 'live').length}
+                {yearProjects.filter(p => p.status === 'live').length}
               </span>
             </button>
             <button
               onClick={() => handleFilterChange('ongoing')}
+              aria-pressed={statusFilter === 'ongoing'}
               className={`${styles.filterBtn} ${styles.filterOngoing} ${statusFilter === 'ongoing' ? styles.active : ''}`}
             >
               Ongoing
               <span className={styles.filterCount}>
-                {timelineData.filter(p => p.status === 'ongoing').length}
+                {yearProjects.filter(p => p.status === 'ongoing').length}
               </span>
             </button>
             <button
               onClick={() => handleFilterChange('dormant')}
+              aria-pressed={statusFilter === 'dormant'}
               className={`${styles.filterBtn} ${styles.filterDormant} ${statusFilter === 'dormant' ? styles.active : ''}`}
             >
               Dormant
               <span className={styles.filterCount}>
-                {timelineData.filter(p => p.status === 'dormant').length}
+                {yearProjects.filter(p => p.status === 'dormant').length}
               </span>
             </button>
           </div>
@@ -248,6 +255,7 @@ const ProjectsTimeline = () => {
 
         {/* Timeline Grid */}
         <div className={styles.timelineGrid}>
+          {filteredCount === 0 && <p role="status">No public projects match this year and status.</p>}
           {paginatedProjects.map((project) => {
             const span = getProjectMonthSpan(project);
 
@@ -285,7 +293,7 @@ const ProjectsTimeline = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.iconLink}
-                        aria-label="GitHub"
+                        aria-label={`GitHub repository: ${project.name}`}
                       >
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                           <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
@@ -297,7 +305,7 @@ const ProjectsTimeline = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           className={styles.iconLink}
-                          aria-label="Live Demo"
+                          aria-label={`Live demo: ${project.name}`}
                         >
                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />

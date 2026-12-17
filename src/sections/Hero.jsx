@@ -1,3 +1,4 @@
+import { profile } from '../data/profile';
 import kylePhoto from '../assets/kyle.jpg';
 import styles from './Hero.module.css';
 
@@ -5,6 +6,7 @@ import styles from './Hero.module.css';
 const BrushStroke = () => (
   <svg
     className={styles.brushStroke}
+    aria-hidden="true"
     viewBox="0 0 600 60"
     xmlns="http://www.w3.org/2000/svg"
     preserveAspectRatio="none"
@@ -56,8 +58,8 @@ const Hero = () => {
             games to code—crafting systems that power ideas.
           </p>
 
-          <a href="mailto:kyle.sepulveda27@gmail.com" className={styles.emailLink}>
-            kyle.sepulveda27@gmail.com
+          <a href={`mailto:${profile.email}`} className={styles.emailLink}>
+            {profile.email}
           </a>
 
           <div className={styles.buttons}>
@@ -100,6 +102,8 @@ const Hero = () => {
               <img
                 src={kylePhoto}
                 alt="Kyle Sepulveda"
+                fetchPriority="high"
+                decoding="async"
                 className={styles.avatarPhoto}
               />
             </div>
