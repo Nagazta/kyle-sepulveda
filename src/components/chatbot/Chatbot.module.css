@@ -7,21 +7,21 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), #2563eb);
+  background: var(--accent);
   color: white;
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 4px 20px rgba(25, 90, 80, 0.4);
   transition: all var(--transition-normal);
   z-index: 1000;
 }
 
 .chatButton:hover {
   transform: scale(1.1);
-  box-shadow: 0 6px 30px rgba(59, 130, 246, 0.6);
+  box-shadow: 0 6px 30px rgba(25, 90, 80, 0.6);
 }
 
 .chatButton:active {
@@ -29,6 +29,7 @@
 }
 
 .chatButton.open {
+  color: var(--accent-hover);
   background: var(--bg-secondary);
   border: 2px solid var(--border);
 }
@@ -85,7 +86,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), #2563eb);
+  background: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -162,7 +163,7 @@
 }
 
 .message.user .messageBubble {
-  background: linear-gradient(135deg, var(--accent), #2563eb);
+  background: var(--accent);
   color: white;
   border-bottom-right-radius: 4px;
 }
@@ -200,7 +201,7 @@
 .quickButton:hover {
   border-color: var(--accent);
   color: var(--accent);
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(25, 90, 80, 0.1);
 }
 
 /* Input Form */
@@ -228,7 +229,7 @@
 .input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 0 3px rgba(25, 90, 80, 0.1);
 }
 
 .input::placeholder {
@@ -239,7 +240,7 @@
 .sendButton {
   width: 44px;
   height: 44px;
-  background: linear-gradient(135deg, var(--accent), #2563eb);
+  background: var(--accent);
   color: white;
   border: none;
   border-radius: var(--radius-md);
@@ -253,7 +254,7 @@
 
 .sendButton:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 4px 12px rgba(25, 90, 80, 0.4);
 }
 
 .sendButton:active:not(:disabled) {

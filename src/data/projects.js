@@ -2,15 +2,65 @@ export const projects = [
   {
     id: 1,
     title: 'BisaQuest',
-    description: 'A team-based project focused on building an interactive application while practicing collaboration, planning, and development workflows.',
+    category: 'Capstone',
     role: 'Team Lead',
-    tech: {
-      frontend: 'React, Vite',
-      backend: 'Node.js, Express, Supabase'
-    },
+    description: 'Grade 3 readers explore a village, forest and castle in English and Cebuano. Characters guide them through story quests that build vocabulary and reading comprehension.',
+    tech: { frontend: 'React', backend: 'Node.js, Express, Supabase' },
     github: 'https://github.com/Nagazta/BisaQuest',
-    demo: null,
-    status: 'ongoing'
+    images: [['bisa', 'Game welcome screen'], ['characters', 'Choosing a character']],
+  },
+  {
+    id: 5,
+    title: 'TechnoServe',
+    category: 'Campus volunteering',
+    role: 'Lead Developer',
+    description: 'CIT-U students can find volunteer events and track service hours in one place. Organizers manage attendance, and administrators verify hours for campus programs.',
+    tech: { frontend: 'Django templates', backend: 'Python, Supabase' },
+    images: [['techno', 'CIT-U volunteer landing page'], ['volunteer', 'Overview of campus volunteer services']],
+  },
+  {
+    id: 9,
+    title: 'Gymora',
+    category: 'Gym management',
+    role: 'Personal project',
+    description: 'An offline-first Android pilot for independent gyms. Staff can check members in, record payments and track rewards from a phone or tablet.',
+    tech: { frontend: 'Android, TypeScript' },
+    demo: 'https://nagazta.github.io/gymora-website/',
+    images: [['gymora', 'Gymora Android pilot homepage'], ['gym-demo', 'Staff attendance demo with sample members']],
+  },
+  {
+    id: 10,
+    title: 'Sukli POS',
+    aliases: ['Sukli'],
+    category: 'Point of sale',
+    role: 'Personal project',
+    description: 'Small shops can ring up sales and update stock even when the internet goes out. Owners can review cashier transactions, track expenses and export sales records.',
+    tech: { frontend: 'JavaScript, CSS', tools: 'Service workers' },
+    github: 'https://github.com/Nagazta/sukli-pos',
+    demo: 'https://nagazta.github.io/sukli-pos/',
+    images: [['sukli', 'Checkout preview with a sample order'], ['register', 'Sukli POS welcome screen']],
+  },
+  {
+    id: 7,
+    title: 'Testigo',
+    category: 'Quality engineering',
+    role: 'Personal project',
+    description: 'A local workspace for planning releases, running repeatable tests and reviewing evidence. The dashboard shows which cases passed and which need investigation.',
+    tech: { frontend: 'React', backend: 'Node.js', tools: 'Playwright' },
+    github: 'https://github.com/Nagazta/testigo',
+    demo: 'https://nagazta.github.io/testigo/',
+    images: [['workspace', 'Test results for a sample booking app'], ['planning', 'Release planning and test coverage']],
+  },
+  {
+    id: 8,
+    title: 'MotoLakbay',
+    category: 'Rental prototype',
+    role: 'Personal project',
+    description: 'A motorcycle rental prototype for Cebu. Riders compare bikes and request bookings, while staff manage the fleet and reservations through a separate admin view.',
+    tech: { frontend: 'React, Vite, React Router' },
+    github: 'https://github.com/Nagazta/motolakbay',
+    demo: 'https://nagazta.github.io/motolakbay/',
+    images: [['moto', 'Motorcycle rental homepage'], ['fleet', 'Motorcycle selection']],
   },
   {
     id: 2,
@@ -22,7 +72,6 @@ export const projects = [
     },
     github: 'https://github.com/Edrian496/Hacktoberfest-2025',
     demo: null,
-    status: 'ongoing'
   },
   {
     id: 3,
@@ -34,8 +83,6 @@ export const projects = [
       backend: 'Java Spring Boot, Supabase'
     },
     github: 'https://github.com/Nagazta/RoadWatch-IT342-G01-Group10',
-    demo: 'https://roadwatch-it342-g01-group10-1.onrender.com/',
-    status: 'deployed'
   },
   {
     id: 4,
@@ -47,21 +94,6 @@ export const projects = [
       tools: 'Vercel'
     },
     github: 'https://github.com/Nagazta/patuti',
-    demo: 'https://patuti-ricyg51c2-kyless.vercel.app/',
-    status: 'deployed'
-  },
-  {
-    id: 5,
-    title: 'TechnoServe',
-    description: 'A group project focused on delivering a functional service-based web application while managing team collaboration and technical direction.',
-    role: 'Dev Lead',
-    tech: {
-      frontend: 'HTML',
-      backend: 'Python, Django, Supabase'
-    },
-    github: 'https://github.com/Nagazta/CSIT327-G7-TechnoServe',
-    demo: 'https://csit327-g7-technoserve.onrender.com/',
-    status: 'deployed'
   },
   {
     id: 6,
@@ -74,6 +106,5 @@ export const projects = [
     },
     github: 'https://github.com/Nagazta/freedom-wall',
     demo: 'https://soft-rebirth.netlify.app/',
-    status: 'deployed'
   }
 ];

@@ -47,15 +47,15 @@ const Hero = () => {
           <div className={styles.headingWrap}>
             <BrushStroke />
             <h1 className={styles.name}>
-              Hi, I'm<br />Kyle Sepulveda
+              Kyle Sepulveda
             </h1>
           </div>
 
           <h2 className={styles.role}>{profile.role}</h2>
 
           <p className={styles.tagline}>
-            I’m a QA intern at Oltek with a background in software development.
-            I test software and build personal projects, with a focus on backend systems.
+            I test software at Oltek and build web applications in Cebu.
+            My projects range from a bilingual reading game for Grade 3 students to a workspace for QA teams.
           </p>
 
           <a href={`mailto:${profile.email}`} className={styles.emailLink}>
@@ -71,27 +71,6 @@ const Hero = () => {
             </a>
           </div>
 
-          {/* Stats row */}
-          <div className={styles.statsRow}>
-            <div className={styles.stat}>
-              <span className={styles.statNum}>
-                15<span className={styles.statNumAccent}>+</span>
-              </span>
-              <span className={styles.statLabel}>Projects Built</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.statNum}>
-                3<span className={styles.statNumAccent}>+</span>
-              </span>
-              <span className={styles.statLabel}>Years Coding</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.statNum}>
-                6<span className={styles.statNumAccent}>+</span>
-              </span>
-              <span className={styles.statLabel}>Communities</span>
-            </div>
-          </div>
         </div>
 
         {/* ── Right Column — Photo ── */}
@@ -124,11 +103,6 @@ const Hero = () => {
 
       </div>
 
-      {/* Scroll indicator */}
-      <div className={styles.scrollIndicator}>
-        <span>scroll</span>
-        <div className={styles.scrollArrow} />
-      </div>
     </section>
   );
 };

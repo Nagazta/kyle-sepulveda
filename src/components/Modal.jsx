@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import styles from './Modal.module.css';
 
-const Modal = ({ isOpen, onClose, children, className = '', label = 'Project details' }) => {
+const Modal = ({ isOpen, onClose, onKeyDown, children, className = '', label = 'Project details' }) => {
   const panel = useRef(null);
   const closeRef = useRef(null);
   const onCloseRef = useRef(onClose);
@@ -39,7 +39,7 @@ const Modal = ({ isOpen, onClose, children, className = '', label = 'Project det
   if (!isOpen) return null;
   return (
     <div className={styles.overlay} onClick={onClose}>
-      <div ref={panel} role="dialog" aria-modal="true" aria-label={label} className={`${styles.modal} ${className}`} onClick={(e) => e.stopPropagation()}>
+      <div onKeyDown={onKeyDown} ref={panel} role="dialog" aria-modal="true" aria-label={label} className={`${styles.modal} ${className}`} onClick={(e) => e.stopPropagation()}>
         <button ref={closeRef} type="button" className={styles.closeButton} onClick={onClose} aria-label="Close modal">×</button>
         <div className={styles.content}>{children}</div>
       </div>

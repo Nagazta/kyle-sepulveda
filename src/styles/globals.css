@@ -9,10 +9,10 @@
 
   --text-primary:   #1A1A1A;
   --text-secondary: #4A4A4A;
-  --text-muted:     #888888;
+  --text-muted:     #606561;
 
   /* Teal accent */
-  --accent:         #2D8C7E;
+  --accent:         #197465;
   --accent-hover:   #236E62;
   --accent-light:   #3AAFA0;
   --accent-bg:      rgba(45, 140, 126, 0.08);
@@ -36,7 +36,7 @@
   --font-mono: 'DM Mono', 'Fira Code', monospace;
 
   /* ─── Spacing ───────────────────────────────────────────────── */
-  --section-padding: clamp(4.5rem, 8vw, 8rem);
+  --section-padding: clamp(3.5rem, 6vw, 5.5rem);
   --container-max:   1200px;
 
   /* ─── Border Radius ─────────────────────────────────────────── */
@@ -67,7 +67,7 @@
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
 body {
   font-family: var(--font-sans);
@@ -157,5 +157,5 @@ img { max-width: 100%; display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-delay: 0s !important; animation-iteration-count: 1 !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
