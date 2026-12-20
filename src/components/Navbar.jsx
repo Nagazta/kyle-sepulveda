@@ -1,50 +1,37 @@
-import { useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import styles from './Navbar.module.css';
 
-const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
+const links = ['Projects', 'Clients', 'About', 'Skills', 'Experience', 'Contact'];
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: 'About',      href: '#about'      },
-    { name: 'Skills',     href: '#skills'     },
-    { name: 'Projects',   href: '#projects'   },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Contact',    href: '#contact'    },
-  ];
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  const close = () => setOpen(false);
 
   return (
-    <nav aria-label="Main navigation" className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
+    <nav aria-label="Main navigation" className={styles.navbar}
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) close(); }}
+      onKeyDown={e => {
+        if (open && e.key === 'Escape') {
+          close();
+          toggle.current.focus();
+        }
+      }}>
       <div className={`container ${styles.navContainer}`}>
-        <a href="#hero" className={styles.logo}>
-          Kyle Sepulveda
-        </a>
-        <ul className={styles.navLinks}>
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <a href={link.href} className={styles.navLink}>
-                {link.name}
-              </a>
+        <a href="#hero" className={styles.logo} onClick={close}>Kyle Sepulveda</a>
+        <button ref={toggle} className={styles.menu} aria-expanded={open}
+          aria-controls="navigation-links" onClick={() => setOpen(!open)}>
+          {open ? 'Close ×' : 'Menu ☰'}
+        </button>
+        <ul id="navigation-links" className={styles.navLinks} data-open={open}>
+          {links.map(name => (
+            <li key={name}>
+              <a href={'#' + name.toLowerCase()} onClick={close}
+                className={name === 'Contact' ? styles.hireCta : styles.navLink}>{name}</a>
             </li>
           ))}
-          <li>
-            <a href="#contact" className={styles.hireCta}>
-              Hire Me
-            </a>
-          </li>
         </ul>
       </div>
     </nav>
   );
-};
-
-export default Navbar;
+}

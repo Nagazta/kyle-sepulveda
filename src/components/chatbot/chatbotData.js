@@ -10,11 +10,11 @@ const includesPhrase = (query, phrase) => (' ' + query + ' ').includes(' ' + nor
 export function getBotResponse(input) {
   const query = normalize(input);
   const matches = (...phrases) => phrases.some(phrase => includesPhrase(query, phrase));
-  const project = projects.find(item => includesPhrase(query, item.title));
+  const project = matches('capstone') ? projects.find(item => item.category === 'Capstone') : projects.find(item => includesPhrase(query, item.title));
   if (project) {
     return [project.title + ' — ' + project.description, 'Role: ' + project.role,
       'Stack: ' + Object.values(project.tech).join('; '),
-      'GitHub: ' + project.github, project.demo ? 'Demo: ' + project.demo : 'No public demo is listed.'].join('\n');
+      project.github ? 'GitHub: ' + project.github : 'Private repository.', project.demo ? 'Demo: ' + project.demo : 'No public demo is listed.'].join('\n');
   }
   if (matches('resume', 'cv', 'salary', 'graduation date', 'certification', 'certifications')) {
     return 'That information is not confirmed in the portfolio. Please contact Kyle at ' + profile.email + '.';
@@ -38,8 +38,8 @@ export function getBotResponse(input) {
   if (matches('education', 'school', 'university', 'study', 'degree', 'college', 'cit')) {
     return experiences.filter(item => item.type === 'education').map(item => item.organization + ' — ' + item.title + ' (' + item.date + ')').join('\n');
   }
-  if (matches('projects', 'project', 'work', 'portfolio', 'built', 'github', 'repositories', 'repos', 'timeline', 'demo')) {
-    return 'Featured projects: ' + projects.map(item => item.title).join(', ') + '. Ask about any project by name or explore ' + profile.github + '.';
+  if (matches('projects', 'project', 'work', 'portfolio', 'built', 'github', 'repositories', 'repos', 'demo')) {
+    return 'Featured projects: ' + projects.filter(item => item.images).map(item => item.title).join(', ') + '. Ask about any project by name or explore ' + profile.github + '.';
   }
   if (matches('ai', 'artificial intelligence', 'blockchain', 'web3')) return 'Kyle is exploring AI and blockchain technology alongside backend development.';
   if (matches('about', 'background', 'who are you', 'who is kyle', 'introduce', 'story')) return 'Kyle Sepulveda is a QA intern at Oltek studying Information Technology at CIT University. He is interested in backend development and builds personal and academic software projects.';

@@ -36,15 +36,11 @@
 /* ─── Wide variant (lightbox) ────────────────────────────────── */
 .modalWide {
   max-width: 1000px;
-  margin-top: 3rem;
   width: min(95%, 1100px);
-  padding: 3rem 1.5rem 1.5rem;
+  padding: 1.25rem;
   border-radius: var(--radius-lg);
 }
 
-@media (max-width: 900px) {
-  .modalWide { width: 95%; padding: 1.5rem 1rem; }
-}
 
 /* ─── Close button ──────────────────────────────────────────────── */
 .closeButton {
@@ -79,20 +75,9 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 768px) {
-  .modal { padding: 2rem; max-width: 90%; }
-}
 
-@media (max-width: 600px) {
-  .overlay { align-items: flex-start; padding-top: 1.5rem; }
-
-  .modalWide {
-    margin-top: 2rem; width: 92%; height: 80vh;
-    max-width: none; border-radius: var(--radius-lg);
-    padding: 0.75rem 0 0;
-  }
-
-  .closeButton { top: 0.2rem; right: 0.75rem; }
-  .content { padding: 0 0.1rem 10rem; margin-top: 0.9rem; }
-}
 .modal { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+@media (max-width: 600px) {
+  .modalWide { padding: 1rem; }
+  .closeButton { top: .65rem; }
+}

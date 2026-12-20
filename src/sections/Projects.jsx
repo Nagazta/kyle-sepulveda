@@ -2,26 +2,26 @@ import { projects } from '../data/projects';
 import ProjectCard from '../components/ProjectCard';
 import styles from './Projects.module.css';
 
-const Projects = () => {
+export default function Projects() {
   return (
     <section id="projects" className={styles.projects}>
       <div className="container">
-        <div className={styles.headerCenter}>
-          <span className={styles.eyebrow}>Work</span>
-          <h2 className={styles.heading}>Featured Projects</h2>
-          <p className={styles.subheading}>
-            A selection of projects I've built to learn and practice modern web development
-          </p>
+        <span className="section-eyebrow">Academic &amp; personal work</span>
+        <h2>Featured projects</h2>
+        <div className={styles.grid}>
+          {projects.filter(p => p.images).map(p => <ProjectCard key={p.id} project={p} />)}
         </div>
-
-        <div className={styles.projectsGrid}>
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+        <details className={styles.more}>
+          <summary>More projects</summary>
+          {projects.filter(p => !p.images).map(p => (
+            <article key={p.id}>
+              <h3><a href={p.github}>{p.title} ↗</a></h3>
+              <p>{p.description}</p>
+              {p.demo && <a href={p.demo}>View demo ↗</a>}
+            </article>
           ))}
-        </div>
+        </details>
       </div>
     </section>
   );
-};
-
-export default Projects;
+}

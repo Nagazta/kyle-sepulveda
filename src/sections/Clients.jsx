@@ -21,11 +21,7 @@ const Clients = () => {
   return (
     <section id="clients" className={styles.clients}>
       <div className="container">
-        <div className={styles.headerCenter}>
-          <span className={styles.eyebrow}>Client Work</span>
-          <h2 className={styles.heading}>Clients</h2>
-          <p className={styles.subheading}>Selected client engagements and a short note about the work delivered.</p>
-        </div>
+        <h2 className={styles.heading}>Client projects</h2>
 
         <div className={styles.grid}>
           {current.map((c) => (
