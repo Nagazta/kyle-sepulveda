@@ -1,3 +1,4 @@
+import { studies } from "../data/studies";
 import { projects } from '../data/projects';
 import ProjectCard from '../components/ProjectCard';
 import styles from './Projects.module.css';
@@ -9,7 +10,7 @@ export default function Projects() {
         <span className="section-eyebrow">Academic &amp; personal work</span>
         <h2>Featured projects</h2>
         <div className={styles.grid}>
-          {projects.filter(p => p.images).map(p => <ProjectCard key={p.id} project={p} />)}
+          {studies.map(s => <ProjectCard key={s.id} study={s} project={projects.find(p => p.id === s.id)} />)}
         </div>
         <details className={styles.more}>
           <summary>More projects</summary>

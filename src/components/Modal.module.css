@@ -35,7 +35,7 @@
 
 /* ─── Wide variant (lightbox) ────────────────────────────────── */
 .modalWide {
-  max-width: 1000px;
+  max-width: 1300px;
   width: min(95%, 1100px);
   padding: 1.25rem;
   border-radius: var(--radius-lg);

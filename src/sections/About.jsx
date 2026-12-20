@@ -1,44 +1,30 @@
-import styles from './About.module.css';
+import { experiences } from '../data/experience';
 
-const About = () => {
+export default function About() {
+  const [previous, current] = experiences.filter(e => e.type === 'education');
   return (
-    <section id="about" className={styles.about}>
+    <section id="about" className="background">
       <div className="container">
-        <div className={styles.headerCenter}>
-          <span className={styles.eyebrow}>About Me</span>
-          <h2 className={styles.heading}>The Story So Far</h2>
+        <div>
+          <span className="section-eyebrow">About me</span>
+          <h2>From games to testing</h2>
+          <p>Games got me curious about programming. Building my own projects made me curious about what happens when things go wrong. If a cashier loses internet halfway through a sale, does the till still record the right amount?</p>
+          <h3>{current.title}</h3>
+          <p>{current.organization}<br />{current.description}</p>
+          <small>Previously at {previous.organization} · {previous.date}</small>
         </div>
-
-        <div className={styles.content}>
-          <div className={styles.text}>
-            <p>
-              I started programming out of a gamer's curiosity about computers and tech.
-              Over time, that interest grew into building side projects that sharpen my skills.
-              I enjoy experimenting with ideas, learning by doing, and solving practical problems.
-            </p>
-            <p>
-              I'm currently a QA intern at Oltek, gaining practical experience in software quality assurance. Outside my internship, I build software projects and explore backend development, AI, and other technologies. My programming background helps me understand applications from both a developer's and a tester's perspective.
-            </p>
-          </div>
-
-          <div className={styles.highlights}>
-            <div className={styles.highlightCard}>
-              <h3>Quality & Development</h3>
-              <p>Testing software while building APIs and backend systems through personal and academic projects</p>
-            </div>
-            <div className={styles.highlightCard}>
-              <h3>Always Learning</h3>
-              <p>Exploring AI, Web3, and blockchain while sharpening core development skills</p>
-            </div>
-            <div className={styles.highlightCard}>
-              <h3>Community</h3>
-              <p>Active in tech communities through volunteering and event support</p>
-            </div>
-          </div>
+        <div>
+          <span className="section-eyebrow">Community involvement</span>
+          <ul className="community">
+            {experiences.filter(e => e.type === 'volunteer').map(e => (
+              <li key={e.id}>
+                <strong>{e.id === 4 ? <a href="https://gdg.community.dev/gdg-cebu/">GDG Cebu ↗</a> : e.organization}</strong>
+                <span>{e.title}</span><small>{e.date}</small>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

@@ -74,7 +74,7 @@
 
 /* ─── Responsive ────────────────────────────────────────────────── */
 .menu { display: none; }
-@media (max-width: 900px) {
+@media (max-width: 1060px) {
   .navContainer { height: 64px; }
   .menu { display: block; padding: .75rem; background: transparent; color: var(--accent-hover); font-weight: 700; }
   .navLinks {
@@ -86,3 +86,4 @@
   .navLink { display: block; padding: .75rem; }
   .hireCta { margin: 0; }
 }
+.navLink[aria-current] { background: var(--accent-bg); color: var(--accent-hover); font-weight: 700; }

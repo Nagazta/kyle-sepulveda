@@ -49,7 +49,7 @@ const Contact = () => {
           <span className={styles.eyebrow}>Let's Connect</span>
           <h2 className={styles.heading}>Get In Touch</h2>
           <p className={styles.subheading}>
-            I'm always open to discussing new opportunities, collaborations, or just having a chat about technology.
+            Based in Cebu, Philippines. I’m open to junior QA, test automation and backend development roles.
           </p>
         </div>
 

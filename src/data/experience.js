@@ -14,8 +14,8 @@ export const experiences = [
       id: 2,
       title: 'Bachelor of Science in Information Technology',
       organization: 'Cebu Institute of Technology - University',
-      date: '2024 - 2026',
-      description: '3rd year student, expected graduation first semester next year.',
+      date: '2024 – Present',
+      description: 'Expected graduation · ' + profile.graduation,
       type: 'education'
     },
     {
@@ -28,10 +28,10 @@ export const experiences = [
     },
     {
       id: 4,
-      title: 'Core Member',
+      title: 'Core Member · Technical and Production',
       organization: 'Google Developer Groups Cebu',
       date: '2025 - Present',
-      description: 'Speaker coordination and collaboration with team leads.',
+      description: 'Technical and production support for GDG Cebu.',
       type: 'volunteer'
     },
     {

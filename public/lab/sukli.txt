@@ -1,0 +1,18 @@
+SU-01 | Checkout fixtures omit the required customer name
+Type: test data defect. Status: reproduced, proposed correction verified locally.
+Source: Nagazta/sukli-pos @ 26d65f19d967bb66024719448e0d35f8c2037d03
+Environment: Node.js 24, disposable in-memory orders
+Command: node --test tests/checkout.test.mjs
+
+Expected: the cash and e-wallet scenarios reach sale and stock assertions.
+Observed: two of four tests stopped with “Customer name is required.”
+Impact: early validation prevents these tests from verifying money and stock.
+Control: in a temporary test copy, give recordSale inputs a synthetic customerName. Keep the application unchanged. All four tests passed on rerun. The original suite remains unchanged.
+
+Checkout cases for reproduction
+1. Stock 10 coffees and 5 teas. Sell two coffees at PHP 85.50 and one tea at PHP 50. Tender PHP 250. Expect total PHP 221, change PHP 29, stocks 8 and 4, and one stored sale.
+2. Repeat with PHP 100. Expect an insufficient tender error and no stock or sale changes.
+3. Archive tea. Reject the order containing tea. Complete a coffee-only e-wallet sale with a test reference and zero change.
+4. Reject a payment with three decimal places.
+
+Follow-up: assert the specific validation message for each negative case. A generic error assertion can pass because of an unrelated missing field.

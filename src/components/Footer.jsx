@@ -5,6 +5,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
+    { name: "Résumé", url: profile.resume },
     { name: 'GitHub', url: profile.github },
     { name: 'LinkedIn', url: profile.linkedin },
     { name: 'Email', url: `mailto:${profile.email}` }

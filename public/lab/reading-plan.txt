@@ -1,0 +1,17 @@
+BisaQuest | Proposed acceptance plan | Grade 3 reading
+Scope: village activities. No classroom results are claimed.
+Prerequisites: a synthetic learner, teacher-reviewed translations and a known saved checkpoint. Run each scenario in both English and Cebuano.
+
+BQ-01  Prompt equivalence
+Open the same activity in each language. Compare the object, prompt, acceptable answers and hint against the teacher's answer key. Both prompts must test the same concept without revealing the answer.
+
+BQ-02  Incorrect answer
+Choose an incorrect item, read the hint, then select the right item. Check that the hint matches the selected language and that the retry is counted only once.
+
+BQ-03  Interrupted save
+Complete a task, interrupt connectivity while saving, and reconnect. Resume from the last confirmed checkpoint. Check that the activity awards credit once and that no unconfirmed success is shown.
+
+BQ-04  Readability
+Use a small display and the longest translation. Confirm that the complete prompt is readable and that choices and feedback remain accessible.
+
+Record the build, language, screen size, steps, expected and observed behavior, and evidence from the synthetic account. Block release for lost progress, duplicate credit, or an incorrect answer key.
