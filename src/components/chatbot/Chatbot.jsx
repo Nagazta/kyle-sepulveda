@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { getBotResponse } from './chatbotData';
+import { profile } from '../../data/profile';
 import styles from './Chatbot.module.css';
 
 /**
@@ -57,9 +58,9 @@ const Chatbot = () => {
   };
 
   const quickActions = [
-    { label: 'About Kyle', query: 'Tell me about Kyle' },
-    { label: 'Tech Stack', query: 'What tech stack does Kyle use?' },
-    { label: 'Contact', query: 'How can I contact Kyle?' }
+    { label: 'Projects', query: 'Featured projects' },
+    { label: 'Availability', query: 'Availability' },
+    { label: 'QA Lab', query: 'QA Lab' }
   ];
 
   return (
@@ -110,6 +111,8 @@ const Chatbot = () => {
               >
                 <div className={styles.messageBubble}>
                   {message.text}
+                  {message.sender === 'bot' && message.text.includes('résumé') && <a className="textLink" href={profile.resume} download> Download PDF ↓</a>}
+                  {message.sender === 'bot' && message.text.includes('QA Engineering Lab') && <a className="textLink" href="/#lab" onClick={() => setIsOpen(false)}> Explore lab →</a>}
                 </div>
               </div>
             ))}
@@ -118,6 +121,7 @@ const Chatbot = () => {
           {/* Quick actions */}
           {messages.length <= 2 && (
             <div className={styles.quickActions}>
+              <a className={styles.quickButton} download href={profile.resume}>Résumé ↓</a>
               {quickActions.map((action) => (
                 <button
                   key={action.label}

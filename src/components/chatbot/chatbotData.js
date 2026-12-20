@@ -3,7 +3,7 @@ import { skills } from '../../data/skills.js';
 import { projects } from '../../data/projects.js';
 import { experiences } from '../../data/experience.js';
 
-const normalize = (text) => String(text ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const normalize = (text) => String(text ?? '').toLowerCase().replaceAll('é', 'e').replace(/[^a-z0-9]+/g, ' ').trim();
 const includesPhrase = (query, phrase) => (' ' + query + ' ').includes(' ' + normalize(phrase) + ' ');
 
 // Prefer named projects and specific intents over broad keywords such as "work".
@@ -18,18 +18,22 @@ export function getBotResponse(input) {
       'Stack: ' + Object.values(project.tech).join('; '),
       project.github ? 'GitHub: ' + project.github : 'Private repository.', project.demo ? 'Website: ' + project.demo : 'No public demo is listed.'].join('\n');
   }
-  if (matches('resume', 'cv', 'salary', 'graduation date', 'certification', 'certifications')) {
+  if (matches('resume', 'cv')) return 'Download Kyle’s résumé below.';
+  if (matches('availability', 'available', 'open to work')) return 'Kyle is based in Cebu and open to junior QA, test automation and backend roles. Contact ' + profile.email + '.';
+  if (matches('graduation', 'graduate')) return 'Expected graduation from CIT University is ' + profile.graduation + '.';
+  if (matches('lab', 'qa lab')) return 'The QA Engineering Lab compares Testigo runs and includes a Postman collection, k6 report, bug report and test plan.';
+  if (matches('salary', 'certification', 'certifications')) {
     return 'That information is not confirmed in the portfolio. Please contact Kyle at ' + profile.email + '.';
   }
   if (matches('contact', 'email', 'hire', 'reach', 'linkedin', 'get in touch')) {
     return 'You can reach Kyle at:\nEmail: ' + profile.email + '\nGitHub: ' + profile.github + '\nLinkedIn: ' + profile.linkedin;
   }
   if (matches('qa skills', 'testing skills', 'test automation', 'playwright', 'regression testing', 'api testing')) {
-    return 'Kyle’s QA and testing toolkit includes: ' + skills.qa.join(', ') + '. These are skills listed in the portfolio, not claims of specific duties at Oltek.';
+    return 'Kyle’s QA and testing toolkit includes: ' + skills.qa.join(', ') + '.';
   }
   if (matches('internship', 'intern', 'oltek', 'qa', 'tester', 'testing', 'experience', 'work experience', 'role', 'job', 'employment', 'where does kyle work', 'where do you work', 'developer')) {
     const job = profile.employment;
-    return 'Kyle is a ' + job.title + ' at ' + job.organization + ' (' + job.date + '). He builds software through personal and academic projects; featured project roles include ' + [...new Set(projects.map(item => item.role))].join(', ') + '. These project roles are not professional software developer employment.';
+    return 'Kyle is a ' + job.title + ' at ' + job.organization + ' (' + job.date + '). ' + job.description + ' He builds software through personal and academic projects; featured project roles include ' + [...new Set(projects.map(item => item.role))].join(', ') + '. These project roles are not professional software developer employment.';
   }
   if (matches('tech', 'stack', 'skills', 'technologies', 'languages', 'tools', 'frameworks', 'programming', 'backend', 'frontend')) {
     return 'Kyle lists these technologies:\n' + Object.entries(skills).map(([name, items]) => name + ': ' + items.join(', ')).join('\n');
@@ -38,7 +42,7 @@ export function getBotResponse(input) {
     return experiences.filter(item => item.type === 'volunteer').map(item => item.organization + ': ' + item.title + ' — ' + item.description).join('\n');
   }
   if (matches('education', 'school', 'university', 'study', 'degree', 'college', 'cit')) {
-    return experiences.filter(item => item.type === 'education').map(item => item.organization + ' — ' + item.title + ' (' + item.date + ')').join('\n');
+    return experiences.filter(item => item.type === 'education').map(item => item.organization + ' — ' + item.title + ' (' + item.date + ') — ' + item.description).join('\n');
   }
   if (matches('projects', 'project', 'work', 'portfolio', 'built', 'github', 'repositories', 'repos', 'demo')) {
     return 'Featured projects: ' + projects.filter(item => item.images).map(item => item.title).join(', ') + '. Ask about any project by name or explore ' + profile.github + '.';

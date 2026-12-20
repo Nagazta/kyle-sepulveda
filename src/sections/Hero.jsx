@@ -54,8 +54,7 @@ const Hero = () => {
           <h2 className={styles.role}>{profile.role}</h2>
 
           <p className={styles.tagline}>
-            I test software at Oltek and build web applications in Cebu.
-            My projects range from a bilingual reading game for Grade 3 students to a workspace for QA teams.
+            I’m an IT student at CIT University in Cebu, Philippines. I test software at Oltek and build tools that help teams catch bugs before release.
           </p>
 
           <a href={`mailto:${profile.email}`} className={styles.emailLink}>
@@ -64,10 +63,11 @@ const Hero = () => {
 
           <div className={styles.buttons}>
             <a href="#projects" className={styles.buttonPrimary}>
-              View Projects
+              View my work
             </a>
+            <a href={profile.resume} download className={styles.buttonSecondary}>Download résumé ↓</a>
             <a href="#contact" className={styles.buttonSecondary}>
-              Contact Me
+              Contact me
             </a>
           </div>
 

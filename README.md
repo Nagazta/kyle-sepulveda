@@ -22,3 +22,9 @@ Featured work comes first in src/data/projects.js. Each screenshot pairs a WebP 
 
 BisaQuest and MotoLakbay were captured from local frontends. TechnoServe uses its landing template and static assets. Testigo uses the mock workspace and planning screenshots from its website.
 Gymora screenshots show the public website and its interactive attendance demo. Sukli POS screenshots show the public checkout preview and the app welcome screen.
+
+## QA Lab and case studies
+
+The ordered studies in src/data/studies.js reference project IDs. Each study uses a query URL such as /?case=testigo so links open on static hosts. The lab displays a recorded comparison from Testigo d8cf34e. No live services are contacted by the lab.
+
+For reproduction, run npm run build and npm run test:mock in a local Testigo checkout with Chromium installed. With npm run dev running in Testigo, import public/lab/booking.postman_collection.json, then run k6 run public/lab/quote.k6.js from this repository. Only use the included local mock targets. The stored k6 numbers describe one local run.

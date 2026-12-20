@@ -1,3 +1,6 @@
+import { studies } from "../src/data/studies.js";
+import { artifacts, checks } from "../src/data/lab.js";
+import { profile } from "../src/data/profile.js";
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from "node:fs";
@@ -9,7 +12,7 @@ test('chat recognizes multi-word questions, not substring collisions', () => {
   assert.match(getBotResponse('Can I hire Kyle?'), /kyle.sepulveda27@gmail.com/);
   assert.match(getBotResponse('What about his work experience?'), /QA Intern at Oltek/);
   assert.match(getBotResponse('What about RoadWatch?'), /Spring Boot/);
-  assert.match(getBotResponse('Where is his CV?'), /not confirmed/);
+  assert.match(getBotResponse('Where is his CV?'), /résumé/);
   assert.match(getBotResponse('shipping'), /don't have confirmed/);
   assert.match(getBotResponse('Hello'), /Hello/);
 });
@@ -25,7 +28,7 @@ test('chat distinguishes QA internship from personal development projects', () =
 
 test('featured projects have complete screenshot galleries and public links use HTTPS', () => {
   const featured = projects.filter(p => p.images);
-  assert.deepEqual(featured.slice(0, 2).map(p => p.title), ['BisaQuest', 'TechnoServe']);
+  assert.equal(featured.length, 6);
   for (const project of featured) {
     assert.ok(project.images.length >= 2);
     for (const [file, caption] of project.images) {
@@ -52,4 +55,33 @@ test('Gymora and Sukli POS are featured and discoverable in chat', () => {
   assert.match(getBotResponse('Gymora'), /gymora-website/);
   assert.doesNotMatch(getBotResponse('Gymora'), /github\.com\/Nagazta\/Gymora/i);
   assert.match(getBotResponse('Tell me about Sukli'), /Sukli POS.*stock/);
+});
+
+test('confirmed employment, graduation and lab information', () => {
+  assert.match(getBotResponse('Oltek'), /Postman/);
+  assert.match(getBotResponse('Graduation'), /January 30, 2027/);
+  assert.match(getBotResponse('QA lab'), /k6/);
+  assert.match(getBotResponse('Availability'), /Cebu/);
+});
+
+test('each featured project has an addressable study with a workflow and evidence', () => {
+  assert.deepEqual(studies.map(s => s.slug), ['testigo', 'sukli-pos', 'gymora', 'bisaquest', 'technoserve', 'motolakbay']);
+  assert.deepEqual(new Set(studies.map(s => s.id)), new Set(projects.filter(p => p.images).map(p => p.id)));
+  for (const study of studies) {
+    assert.ok(study.flow.length && study.contribution && study.decision && study.result && study.takeaway);
+  }
+});
+
+test('recorded automated comparison isolates the four seeded failures', () => {
+  assert.equal(checks.length, 8);
+  assert.deepEqual(checks.filter(([, expected, observed]) => expected !== observed).map(([name]) => name),
+    ['Available inventory', 'Two-seat quote', 'Concurrent inventory reads', 'Booking preview']);
+});
+
+test('lab downloads and résumé are included', () => {
+  const files = artifacts.flatMap(([, , , links]) => links.map(([, file]) => '/lab/' + file));
+  assert.equal(files.length, 5);
+  for (const path of [profile.resume, ...files]) {
+    assert.ok(existsSync(new URL('../public' + path, import.meta.url)), path);
+  }
 });

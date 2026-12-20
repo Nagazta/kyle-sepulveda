@@ -1,0 +1,68 @@
+:root { --section-padding: clamp(3rem,5vw,4.6rem); }
+.textLink, .linkRow a, .community a { color: var(--accent-hover); font-weight: 700; font-size: .95rem; }
+.textLink:hover, .linkRow a:hover, .community a:hover { text-decoration: underline; }
+.linkRow { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.2rem; }
+.work { background: white; border-block: 1px solid var(--border); padding: 2.4rem 0; }
+.work .container, .background .container { display: grid; grid-template-columns: 2fr 3fr; gap: 4rem; align-items: center; }
+.work h2 { font-size: 1.85rem; }
+.work p { margin: .35rem 0 .6rem; }
+.lab, .toolkit, .background { padding: var(--section-padding) 0; }
+.lab { background: #eaf3ef; }
+.lab h2, .background h2, .toolkit h2 { margin-bottom: 1rem; }
+.lab p { max-width: 730px; }
+.bench { display: grid; grid-template-columns: .9fr 1.25fr; background: white; border: 1px solid var(--border); border-radius: 20px; margin: 2rem 0; overflow: hidden; }
+.testRun { background: #103d36; color: white; padding: clamp(1.5rem,3vw,2.6rem); }
+.testRun h3 { color: white; font-size: 2rem; margin: 1.6rem 0 .65rem; }
+.testRun p { color: #edf7f4; font-size: .98rem; }
+.testRun a { color: #ffda65; }
+.testRun details { margin: 1.35rem 0; padding-block: 1rem; border-block: 1px solid #ffffff42; }
+.lab summary { cursor: pointer; font-weight: 600; }
+.lab details p { margin-top: .6rem; font-size: .95rem; overflow-wrap: anywhere; }
+.switcher { display: inline-flex; padding: .25rem; border-radius: 2rem; background: #ffffff20; }
+.switcher button { background: transparent; color: white; padding: .7rem 1rem; font-weight: 600; border-radius: 2rem; }
+.switcher [aria-pressed=true] { color: var(--text-primary); background: #f5c842; }
+.testRun :focus-visible { outline: 2px solid #f5c842; outline-offset: 2px; }
+.lab table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+.lab caption { caption-side: bottom; text-align: left; font-size: .79rem; color: var(--text-muted); padding: 1rem 1.3rem; }
+.lab td, .lab th { border-bottom: 1px solid var(--border); padding: .66rem 1rem; }
+.lab tbody th { font-weight: 500; }
+.lab thead { background: #fafaf8; }
+.passed, .failed { font-weight: 700; color: var(--accent-hover); }
+.failed { background: #fff4dc; color: #91410f; }
+.samples { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1rem; gap: .8rem; align-items: start; }
+.samples details { background: white; padding: 1.2rem; border-radius: .75rem; }
+.samples small { margin-left: .6rem; color: var(--text-muted); font-weight: 500; }
+.toolkit { background: white; }
+.skillRow { padding: 1rem 0; border-bottom: 1px solid var(--border); display: grid; align-items: center; grid-template-columns: 1fr 2.6fr auto; gap: 1rem; }
+.skillRow h3, .skillRow p { font-size: 1rem; }
+.background .container { align-items: start; grid-template-columns: 1fr 1.1fr; }
+.background h3 { font-size: 1.15rem; margin: 1.7rem 0 .5rem; }
+.background small { color: var(--text-muted); }
+.community { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; }
+.community li { border-top: 1px solid var(--border); padding-top: .85rem; display: flex; flex-direction: column; font-size: .92rem; }
+.study { padding-top: 7rem; padding-bottom: 5rem; }
+.study header { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 3rem; margin: 2.4rem 0; }
+.study header p { margin: 1rem 0; }
+.studyBody { max-width: 780px; margin: auto; padding-top: 2.5rem; }
+.studyBody p { margin: .9rem 0; }
+.studyBody h3 { margin-top: 2rem; }
+.flow { display: flex; list-style: none; flex-wrap: wrap; gap: .8rem; margin: 1.6rem 0; padding: 1.25rem; border-radius: 12px; background: var(--accent-bg); color: var(--accent-hover); font-weight: 600; }
+.flow li:not(:last-child)::after { content: ' →'; margin-left: .5rem; }
+.studyBody .linkRow { justify-content: space-between; border-top: 1px solid var(--border); padding-top: 1.2rem; }
+@media (max-width:900px) {
+  .work .container, .background .container, .bench, .study header, .samples { grid-template-columns: minmax(0,1fr); }
+  .background .container, .study header { gap: 2rem; }
+  .work .container { gap: .4rem; }
+  .skillRow { grid-template-columns: 1fr auto; gap: .4rem; }
+  .skillRow p { grid-row: 2; grid-column: span 2; }
+  .study { padding-top: 6rem; }
+}
+@media (max-width:560px) {
+  .lab td, .lab th { padding: .7rem .4rem; font-size: .8rem; }
+  .switcher button { padding: .7rem; }
+  .testRun { padding: 1.1rem; }
+  .community { gap: .8rem; }
+  .study h1 { font-size: clamp(2rem,10vw,3rem); }
+  .flow { flex-direction: column; }
+  .flow li:not(:last-child)::after { content: ' ↓'; }
+}

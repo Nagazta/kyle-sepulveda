@@ -108,3 +108,7 @@ export const projects = [
     demo: 'https://soft-rebirth.netlify.app/',
   }
 ];
+
+export const screenshots = project => project.images.map(([file, caption]) => ({
+  src: '/projects/' + file + '.webp', caption,
+}));

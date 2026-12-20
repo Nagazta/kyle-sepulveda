@@ -300,3 +300,16 @@
   .buttonPrimary, .buttonSecondary { padding: .8rem 1rem; font-size: .87rem; }
   .emailLink { margin-bottom: 1.6rem; }
 }
+.hero { min-height: min(74svh, 710px); }
+.role { font-size: clamp(.89rem, 1.21vw, 1.09rem); line-height: 1.5; }
+.avatarPhoto { transform: scale(1.48); transform-origin: 97% 40%; }
+.buttons { gap: .65rem; }
+.buttonPrimary, .buttonSecondary { padding: .8rem 1.1rem; font-size: .88rem; }
+@media(max-width: 480px) {
+  .buttons { gap: .7rem; }
+  .buttonPrimary, .buttonSecondary { padding: .76rem .83rem; font-size: .81rem; }
+}
+@media(max-width: 420px) {
+  .buttons { display: grid; grid-template-columns: auto auto; }
+  .buttonPrimary { grid-column: 1 / -1; justify-content: center; }
+}

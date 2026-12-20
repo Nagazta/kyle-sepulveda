@@ -295,14 +295,7 @@
     font-size: 0.85rem;
   }
 
-  .quickActions {
-    flex-direction: column;
-  }
 
-  .quickButton {
-    width: 100%;
-    text-align: center;
-  }
 }
 
 /* Keep the existing panel inside short/mobile viewports. */
