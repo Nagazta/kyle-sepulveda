@@ -21,3 +21,4 @@ The design and assets are retained. Public contact details are in `src/data/prof
 Featured work comes first in src/data/projects.js. Each screenshot pairs a WebP file in public/projects with a caption. The older projects appear in a disclosure below the galleries. Only add links that visitors can open publicly.
 
 BisaQuest and MotoLakbay were captured from local frontends. TechnoServe uses its landing template and static assets. Testigo uses the mock workspace and planning screenshots from its website.
+Gymora screenshots show the public website and its interactive attendance demo. Sukli POS screenshots show the public checkout preview and the app welcome screen.

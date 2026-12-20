@@ -10,11 +10,13 @@ const includesPhrase = (query, phrase) => (' ' + query + ' ').includes(' ' + nor
 export function getBotResponse(input) {
   const query = normalize(input);
   const matches = (...phrases) => phrases.some(phrase => includesPhrase(query, phrase));
-  const project = matches('capstone') ? projects.find(item => item.category === 'Capstone') : projects.find(item => includesPhrase(query, item.title));
+  const project = matches('capstone') ? projects.find(item => item.category === 'Capstone') : projects.find(item =>
+    matches(item.title, ...(item.aliases ?? []))
+  );
   if (project) {
     return [project.title + ' — ' + project.description, 'Role: ' + project.role,
       'Stack: ' + Object.values(project.tech).join('; '),
-      project.github ? 'GitHub: ' + project.github : 'Private repository.', project.demo ? 'Demo: ' + project.demo : 'No public demo is listed.'].join('\n');
+      project.github ? 'GitHub: ' + project.github : 'Private repository.', project.demo ? 'Website: ' + project.demo : 'No public demo is listed.'].join('\n');
   }
   if (matches('resume', 'cv', 'salary', 'graduation date', 'certification', 'certifications')) {
     return 'That information is not confirmed in the portfolio. Please contact Kyle at ' + profile.email + '.';

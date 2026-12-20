@@ -44,3 +44,12 @@ test('chat explains the capstone and handles private project links', () => {
   assert.doesNotMatch(getBotResponse('TechnoServe'), /undefined|null|github.com|onrender/);
   assert.match(getBotResponse('Testigo'), /Playwright/);
 });
+
+test('Gymora and Sukli POS are featured and discoverable in chat', () => {
+  const featured = projects.filter(p => p.images).map(p => p.title);
+  assert.ok(featured.includes('Gymora'));
+  assert.ok(featured.includes('Sukli POS'));
+  assert.match(getBotResponse('Gymora'), /gymora-website/);
+  assert.doesNotMatch(getBotResponse('Gymora'), /github\.com\/Nagazta\/Gymora/i);
+  assert.match(getBotResponse('Tell me about Sukli'), /Sukli POS.*stock/);
+});
