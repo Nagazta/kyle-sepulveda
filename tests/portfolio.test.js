@@ -85,3 +85,11 @@ test('lab downloads and résumé are included', () => {
     assert.ok(existsSync(new URL('../public' + path, import.meta.url)), path);
   }
 });
+
+test('Oltek questions describe both projects without naming client work', () => {
+  const reply = getBotResponse('What projects is Kyle testing at Oltek?');
+  for (const term of ['two ongoing projects', 'confidential', 'planning', 'smoke', 'regression', 'Postman', 'automated', 'tickets', 'developers']) {
+    assert.ok(reply.toLowerCase().includes(term.toLowerCase()), term);
+  }
+  for (const project of projects) assert.ok(!reply.includes(project.title));
+});
