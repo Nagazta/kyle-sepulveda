@@ -54,7 +54,7 @@ const Hero = () => {
           <h2 className={styles.role}>{profile.role}</h2>
 
           <p className={styles.tagline}>
-            I’m an IT student at CIT University in Cebu, Philippines. I test software at Oltek and build tools that help teams catch bugs before release.
+            I’m an IT student at CIT University in Cebu, Philippines. At Oltek, I test two ongoing projects and work with developers to investigate bugs.
           </p>
 
           <a href={`mailto:${profile.email}`} className={styles.emailLink}>

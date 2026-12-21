@@ -11,8 +11,11 @@ export default function Experience() {
           <p>{job.date}</p>
         </div>
         <div>
-          <p>{job.description}</p>
-          <a className="textLink" href="#lab">Explore my personal QA lab ↓</a>
+          <h3>{job.scope}</h3>
+          <ul>
+            {job.responsibilities.map(task => <li key={task}>{task}</li>)}
+          </ul>
+          <a className="textLink" href="#lab">See QA examples from my personal projects ↓</a>
         </div>
       </div>
     </section>

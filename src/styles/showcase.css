@@ -4,6 +4,10 @@
 .linkRow { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.2rem; }
 .work { background: white; border-block: 1px solid var(--border); padding: 2.4rem 0; }
 .work .container, .background .container { display: grid; grid-template-columns: 2fr 3fr; gap: 4rem; align-items: center; }
+.work h3 { font-size: 1.12rem; }
+.work ul { list-style: disc; padding-left: 1.25rem; margin: .65rem 0 .9rem; color: var(--text-secondary); }
+.work li + li { margin-top: .25rem; }
+.work li::marker { color: var(--accent); }
 .work h2 { font-size: 1.85rem; }
 .work p { margin: .35rem 0 .6rem; }
 .lab, .toolkit, .background { padding: var(--section-padding) 0; }

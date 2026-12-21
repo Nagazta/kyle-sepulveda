@@ -28,12 +28,19 @@ export function getBotResponse(input) {
   if (matches('contact', 'email', 'hire', 'reach', 'linkedin', 'get in touch')) {
     return 'You can reach Kyle at:\nEmail: ' + profile.email + '\nGitHub: ' + profile.github + '\nLinkedIn: ' + profile.linkedin;
   }
+  if (matches('internship', 'intern', 'oltek', 'work experience', 'where does kyle work', 'where do you work', 'job', 'employment', 'experience', 'tester', 'smoke testing', 'tickets')) {
+    const job = profile.employment;
+    return [
+      job.title + ' at ' + job.organization + ' (' + job.date + ')',
+      job.scope + '. Project details are confidential.',
+      ...job.responsibilities.map(task => '• ' + task),
+    ].join('\n');
+  }
   if (matches('qa skills', 'testing skills', 'test automation', 'playwright', 'regression testing', 'api testing')) {
     return 'Kyle’s QA and testing toolkit includes: ' + skills.qa.join(', ') + '.';
   }
-  if (matches('internship', 'intern', 'oltek', 'qa', 'tester', 'testing', 'experience', 'work experience', 'role', 'job', 'employment', 'where does kyle work', 'where do you work', 'developer')) {
-    const job = profile.employment;
-    return 'Kyle is a ' + job.title + ' at ' + job.organization + ' (' + job.date + '). ' + job.description + ' He builds software through personal and academic projects; featured project roles include ' + [...new Set(projects.map(item => item.role))].join(', ') + '. These project roles are not professional software developer employment.';
+  if (matches('qa', 'testing', 'role', 'developer')) {
+    return 'Kyle is a QA Intern at Oltek. His development roles are personal and academic project roles, not professional software developer employment.';
   }
   if (matches('tech', 'stack', 'skills', 'technologies', 'languages', 'tools', 'frameworks', 'programming', 'backend', 'frontend')) {
     return 'Kyle lists these technologies:\n' + Object.entries(skills).map(([name, items]) => name + ': ' + items.join(', ')).join('\n');
